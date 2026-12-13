@@ -23,17 +23,39 @@ function cleanPhoneDigits(phone: string): string {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+
+    // Honeypot antispam: si un bot llena el campo oculto "website", responder OK sin enviar correo
+    if (body.website && String(body.website).trim().length > 0) {
+      return NextResponse.json({
+        ok: true,
+        emailSent: false,
+        storedInDb: false,
+        message: "Solicitud recibida correctamente.",
+      });
+    }
+
     const nombre = String(body.nombre || "").trim();
     const telefono = String(body.telefono || "").trim();
     const correo = String(body.correo || "").trim();
     const servicio = String(body.servicio || "Asesoría General").trim();
     const mensaje = String(body.mensaje || "").trim();
     const origen = String(body.origen || "web").trim();
+    const consent = body.consent === true || body.consent === "accepted";
 
     if (!nombre || !telefono) {
       return NextResponse.json(
         { ok: false, error: "Por favor ingresa tu nombre y teléfono/WhatsApp." },
         { status: 400 }
+      );
+    }
+
+    if (!consent) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "Debes aceptar la Política de Privacidad y Protección de Datos para continuar.",
+        },
+        { status: 422 }
       );
     }
 

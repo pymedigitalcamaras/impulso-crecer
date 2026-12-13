@@ -1,12 +1,22 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Clock, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { ContactForm } from "@/components/ContactForm";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/data";
+
+export const metadata: Metadata = {
+  title: "Contacto y Cotización Contable, Empresarial y Migratoria en Chile",
+  description:
+    "Contáctanos por WhatsApp (+56 9 6644 0037) o formulario directo para cotizar contabilidad desde $10.000, creación de empresas, registro de marcas INAPI o trámites SERMIG.",
+  alternates: { canonical: "/contacto" },
+};
 
 export default function ContactoPage() {
   return (
     <>
+      <BreadcrumbJsonLd label="Contacto" path="/contacto" />
       <PageBanner
         eyebrow="Contacto Directo · Impulso Crecer"
         title="Hablemos de tu empresa,"
@@ -14,6 +24,7 @@ export default function ContactoPage() {
         description="Atención directa sin intermediarios en todo Chile. Escríbenos por WhatsApp para respuesta inmediata o déjanos tu solicitud en el formulario."
         waMessage="Hola Impulso Crecer, quiero hablar con un asesor ahora."
         waLabel={`WhatsApp ${SITE_CONFIG.whatsappDisplay}`}
+        breadcrumbLabel="Contacto"
       />
 
       <section className="py-16 bg-white">

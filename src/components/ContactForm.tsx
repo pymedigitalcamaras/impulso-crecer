@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, Send } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/data";
 
@@ -22,6 +23,8 @@ export function ContactForm() {
   const [correo, setCorreo] = useState("");
   const [servicio, setServicio] = useState(SERVICE_OPTIONS[1]);
   const [mensaje, setMensaje] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState(""); // Honeypot antispam
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [feedback, setFeedback] = useState("");
@@ -36,12 +39,27 @@ export function ContactForm() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+
+    if (!consent) {
+      setError("Debes aceptar la Política de Privacidad y Protección de Datos para enviar tu solicitud.");
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch("/api/consultas", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, telefono, correo, servicio, mensaje, origen: "contacto-web" }),
+        body: JSON.stringify({
+          nombre,
+          telefono,
+          correo,
+          servicio,
+          mensaje,
+          consent,
+          website,
+          origen: "contacto-web",
+        }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -95,6 +113,20 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       className="bg-white rounded-2xl border border-[#E2E8EC] p-6 sm:p-8 space-y-4"
     >
+      {/* Campo Honeypot invisible para frenar spam automático */}
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="ic-website">Sitio web</label>
+        <input
+          id="ic-website"
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-[#2E3532] mb-1.5">
@@ -167,6 +199,25 @@ export function ContactForm() {
           className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5DF] text-sm text-[#1B242C] focus:outline-none focus:border-[#0B3C5D]"
         />
       </div>
+
+      {/* Consentimiento Ley 19.628 / 21.719 Chile */}
+      <label className="flex items-start gap-2.5 text-xs text-[#4B5862] leading-relaxed cursor-pointer pt-1">
+        <input
+          type="checkbox"
+          required
+          checked={consent}
+          onChange={(e) => setConsent(e.target.checked)}
+          className="mt-0.5 w-4 h-4 accent-[#0B3C5D] shrink-0"
+        />
+        <span>
+          Autorizo a <strong>Impulso Crecer</strong> a tratar mis datos únicamente para responder
+          esta solicitud conforme a la{" "}
+          <Link href="/privacidad" className="text-[#0B3C5D] font-bold underline hover:text-[#F26722]">
+            Política de Privacidad y Protección de Datos Personales
+          </Link>{" "}
+          (Ley N° 19.628 / 21.719).
+        </span>
+      </label>
 
       {error && (
         <p className="text-xs font-semibold text-red-700 bg-red-50 border-l-4 border-red-600 px-3 py-2">

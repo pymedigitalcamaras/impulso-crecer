@@ -14,6 +14,7 @@ import { OfferCard } from "@/components/OfferCard";
 import { InteractiveTools } from "@/components/InteractiveTools";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ContactForm } from "@/components/ContactForm";
+import { FaqJsonLd } from "@/components/JsonLd";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/data";
 import { fetchGuides, fetchOffers } from "@/lib/supabase";
 
@@ -66,6 +67,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <FaqJsonLd guides={guides} />
       {/* 1. HERO SLIDER COMPACTO — ALTURA EXACTA DE SENKO.CL */}
       <HeroSlider />
 

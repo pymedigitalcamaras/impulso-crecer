@@ -1,9 +1,18 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { OfferCard } from "@/components/OfferCard";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { fetchOffers } from "@/lib/supabase";
+
+export const metadata: Metadata = {
+  title: "Planes y Ofertas de Contabilidad en Chile desde $10.000",
+  description:
+    "Conoce los planes mensuales de Impulso Crecer: F29 sin movimiento $10.000, clientes pequeños $20.000, PyME $50.000, Empresa Pro $100.000, creación de empresas, marcas INAPI e inmigración.",
+  alternates: { canonical: "/ofertas" },
+};
 
 export const revalidate = 60;
 
@@ -21,6 +30,7 @@ export default async function OfertasPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd label="Ofertas y Planes" path="/ofertas" />
       <PageBanner
         eyebrow="Catálogo Completo de Ofertas"
         title="Planes claros para cada etapa de tu"
@@ -28,6 +38,7 @@ export default async function OfertasPage() {
         description="Desde declaraciones sin movimiento por $10.000 hasta contabilidad completa, creación de empresas, inscripción de marcas INAPI, planificación tributaria e inmigración."
         waMessage="Hola Impulso Crecer, revisé su página de ofertas y quiero asesoría para elegir el mejor plan."
         waLabel="Ayúdame a elegir por WhatsApp"
+        breadcrumbLabel="Ofertas y Planes"
       />
 
       <section className="py-16 bg-white">

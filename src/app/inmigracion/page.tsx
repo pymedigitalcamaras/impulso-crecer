@@ -1,10 +1,19 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Building2, FileCheck2, Globe2, Landmark } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { OfferCard } from "@/components/OfferCard";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { buildWhatsAppUrl } from "@/lib/data";
 import { fetchOffers } from "@/lib/supabase";
+
+export const metadata: Metadata = {
+  title: "Asesoría de Inmigración Chile, Visas SERMIG y Trámites de Gobierno",
+  description:
+    "Acompañamiento para extranjeros en Chile: Residencia Temporal y Definitiva ante SERMIG, subsanaciones, RUT de Inversionista, creación de empresas para extranjeros y trámites públicos.",
+  alternates: { canonical: "/inmigracion" },
+};
 
 export const revalidate = 60;
 
@@ -14,6 +23,7 @@ export default async function InmigracionPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd label="Inmigración y Gobierno" path="/inmigracion" />
       <PageBanner
         eyebrow="Extranjeros y Trámites Públicos en Chile"
         title="Asesoría en Inmigración y"
@@ -21,6 +31,7 @@ export default async function InmigracionPage() {
         description="Acompañamiento real ante el Servicio Nacional de Migraciones (SERMIG), Registro Civil, SII y municipalidades. Te ayudamos a regularizarte y emprender legalmente en Chile."
         waMessage="Hola Impulso Crecer, necesito asesoría en trámites de inmigración (SERMIG) o trámites de gobierno en Chile."
         waLabel="Consultar mi trámite por WhatsApp"
+        breadcrumbLabel="Inmigración y Gobierno"
       />
 
       <section className="py-16 bg-white">

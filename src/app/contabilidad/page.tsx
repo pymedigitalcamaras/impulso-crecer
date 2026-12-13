@@ -1,9 +1,18 @@
 import React from "react";
+import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, FileSpreadsheet, ShieldCheck, TrendingDown } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { OfferCard } from "@/components/OfferCard";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { buildWhatsAppUrl } from "@/lib/data";
 import { fetchOffers } from "@/lib/supabase";
+
+export const metadata: Metadata = {
+  title: "Contabilidad Mensual PyME, F29 Sin Movimiento y Planificación Tributaria Chile",
+  description:
+    "Declaración F29 sin movimiento $10.000, contabilidad mensual PyME desde $20.000 y planificación tributaria legal para ahorrar impuestos y preparar tu Operación Renta en Chile.",
+  alternates: { canonical: "/contabilidad" },
+};
 
 export const revalidate = 60;
 
@@ -14,6 +23,7 @@ export default async function ContabilidadPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd label="Contabilidad y Tributaria" path="/contabilidad" />
       <PageBanner
         eyebrow="Contabilidad y Planificación Tributaria"
         title="Cumple con el SII y"
@@ -21,6 +31,7 @@ export default async function ContabilidadPage() {
         description="Llevamos tu contabilidad mensual desde $10.000 (sin movimiento) y $20.000 (clientes pequeños), hasta planes PyME y estrategia tributaria para ahorrar impuestos legalmente."
         waMessage="Hola Impulso Crecer, necesito asesoría en contabilidad mensual o planificación tributaria."
         waLabel="Cotizar contabilidad por WhatsApp"
+        breadcrumbLabel="Contabilidad y Tributaria"
       />
 
       <section className="py-16 bg-white">

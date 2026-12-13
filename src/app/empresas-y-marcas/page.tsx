@@ -1,9 +1,18 @@
 import React from "react";
+import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Info } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { OfferCard } from "@/components/OfferCard";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { buildWhatsAppUrl } from "@/lib/data";
 import { fetchOffers } from "@/lib/supabase";
+
+export const metadata: Metadata = {
+  title: "Crear Empresa en un Día e Inscripción de Marcas INAPI en Chile",
+  description:
+    "Constituye tu SpA, EIRL o Ltda. en Chile con Inicio de Actividades SII desde $69.900 y registra tu marca comercial ante INAPI por 10 años ($189.000 honorarios).",
+  alternates: { canonical: "/empresas-y-marcas" },
+};
 
 export const revalidate = 60;
 
@@ -14,6 +23,7 @@ export default async function EmpresasMarcasPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd label="Empresas y Marcas INAPI" path="/empresas-y-marcas" />
       <PageBanner
         eyebrow="Formalización y Propiedad Industrial"
         title="Crea tu empresa en Chile y"
@@ -21,6 +31,7 @@ export default async function EmpresasMarcasPage() {
         description="Te acompañamos desde la elección societaria (SpA, EIRL o Ltda.) e Inicio de Actividades en el SII hasta el registro oficial de tu marca comercial por 10 años."
         waMessage="Hola Impulso Crecer, quiero crear mi empresa en Chile y/o inscribir mi marca comercial ante INAPI."
         waLabel="Comenzar ahora por WhatsApp"
+        breadcrumbLabel="Empresas y Marcas INAPI"
       />
 
       <section className="py-16 bg-white">

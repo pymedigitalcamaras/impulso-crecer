@@ -1,5 +1,6 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/data";
 
 interface PageBannerProps {
@@ -10,6 +11,7 @@ interface PageBannerProps {
   image?: string;
   waMessage?: string;
   waLabel?: string;
+  breadcrumbLabel?: string;
 }
 
 export function PageBanner({
@@ -19,10 +21,24 @@ export function PageBanner({
   description,
   waMessage,
   waLabel = "Cotizar por WhatsApp",
+  breadcrumbLabel,
 }: PageBannerProps) {
   return (
     <section className="bg-[#F3F7FA] border-b border-[#E2E8EC]">
-      <div className="ic-container py-12 sm:py-16">
+      <div className="ic-container py-10 sm:py-16">
+        {breadcrumbLabel && (
+          <nav
+            aria-label="Ruta de navegación"
+            className="flex items-center gap-1.5 text-xs text-[#64717A] mb-5"
+          >
+            <Link href="/" className="hover:text-[#0B3C5D] font-medium">
+              Inicio
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="text-[#0B3C5D] font-semibold">{breadcrumbLabel}</span>
+          </nav>
+        )}
+
         <div className="max-w-3xl">
           <span className="ic-eyebrow mb-4">{eyebrow}</span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0B3C5D]">

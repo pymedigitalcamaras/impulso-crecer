@@ -73,6 +73,11 @@ export function Footer() {
                 Guías y FAQ para Extranjeros
               </Link>
             </li>
+            <li>
+              <Link href="/privacidad" className="hover:text-white transition-colors">
+                Protección de Datos y Privacidad
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -112,7 +117,12 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="ic-container py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
           <span>© {new Date().getFullYear()} Impulso Crecer · Chile. Todos los derechos reservados.</span>
-          <span>Atención 100% online en todo el territorio nacional.</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacidad" className="hover:text-white underline underline-offset-4">
+              Política de Privacidad y Protección de Datos
+            </Link>
+            <span>Atención 100% online en todo Chile.</span>
+          </div>
         </div>
       </div>
     </footer>
