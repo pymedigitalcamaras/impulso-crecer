@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --navy-950: #0b1220;
+  --navy-900: #0f1724;
+  --navy-800: #182230;
+  --navy-700: #253449;
+  --gold-500: #e8a020;
+  --gold-400: #f5b43b;
+  --gold-600: #c9820b;
+  --gold-50: #fef9ee;
+  --cream: #f6f4ef;
+  --cream-2: #efece4;
+  --ink: #131c2b;
+  --muted: #5a6577;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background-color: #ffffff;
+    color: var(--ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-navy-grid {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(232, 160, 32, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(37, 52, 73, 0.55) 0%, transparent 50%);
+}
