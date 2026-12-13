@@ -162,7 +162,35 @@ export async function POST(request: Request) {
       if (!error) storedInDb = true;
     }
 
-    if (!emailSent && !storedInDb) {
+    // 3. Enviar lead directo a Senko ARM bajo empresa Impulso Crecer
+    let sentToArm = false;
+    try {
+      const armResp = await fetch(
+        process.env.ARM_WEBHOOK_URL || "https://arm.77.216.168.126.sslip.io/api/webhooks/webform/grupo-senko",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-arm-secret": process.env.ARM_WEBHOOK_SECRET || "senko-arm-web-2026",
+          },
+          body: JSON.stringify({
+            company_slug: "impulso-crecer",
+            name: nombre,
+            phone: telefono,
+            email: correo,
+            service: servicio,
+            message: mensaje,
+            source_url: `https://impulso-crecer.vercel.app (${origen})`,
+          }),
+          signal: AbortSignal.timeout(6000),
+        }
+      );
+      if (armResp.ok) sentToArm = true;
+    } catch (armErr) {
+      console.error("[ARM webhook impulso-crecer]", armErr);
+    }
+
+    if (!emailSent && !storedInDb && !sentToArm) {
       return NextResponse.json(
         {
           ok: false,
