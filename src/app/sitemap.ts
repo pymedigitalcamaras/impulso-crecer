@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/guias", changeFrequency: "weekly", priority: 0.85 },
     { path: "/contacto", changeFrequency: "monthly", priority: 0.8 },
     { path: "/privacidad", changeFrequency: "yearly", priority: 0.4 },
+    { path: "/cookies", changeFrequency: "yearly", priority: 0.3 },
   ];
 
   return routes.map((r) => ({

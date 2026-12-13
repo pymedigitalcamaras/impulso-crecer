@@ -198,6 +198,9 @@ export function ContactForm() {
           placeholder="Ej: Necesito contabilidad para mi SpA / Quiero registrar mi marca / Consulta SERMIG..."
           className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5DF] text-sm text-[#1B242C] focus:outline-none focus:border-[#0B3C5D]"
         />
+        <p className="mt-1 text-[11px] text-[#64717A]">
+          Por seguridad, no envíes contraseñas del SII, ClaveÚnica ni datos bancarios por este formulario.
+        </p>
       </div>
 
       {/* Consentimiento Ley 19.628 / 21.719 Chile */}

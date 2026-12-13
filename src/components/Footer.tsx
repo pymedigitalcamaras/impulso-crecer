@@ -78,6 +78,11 @@ export function Footer() {
                 Protección de Datos y Privacidad
               </Link>
             </li>
+            <li>
+              <Link href="/cookies" className="hover:text-white transition-colors">
+                Política de Cookies
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -119,7 +124,10 @@ export function Footer() {
           <span>© {new Date().getFullYear()} Impulso Crecer · Chile. Todos los derechos reservados.</span>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacidad" className="hover:text-white underline underline-offset-4">
-              Política de Privacidad y Protección de Datos
+              Protección de Datos
+            </Link>
+            <Link href="/cookies" className="hover:text-white underline underline-offset-4">
+              Cookies
             </Link>
             <span>Atención 100% online en todo Chile.</span>
           </div>
