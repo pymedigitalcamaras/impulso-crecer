@@ -1,5 +1,5 @@
 import React from "react";
-import { MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/data";
 
 interface PageBannerProps {
@@ -7,7 +7,7 @@ interface PageBannerProps {
   title: string;
   highlight?: string;
   description: string;
-  image: string;
+  image?: string;
   waMessage?: string;
   waLabel?: string;
 }
@@ -17,41 +17,31 @@ export function PageBanner({
   title,
   highlight,
   description,
-  image,
   waMessage,
-  waLabel = "Consultar por WhatsApp",
+  waLabel = "Cotizar por WhatsApp",
 }: PageBannerProps) {
   return (
-    <section className="relative bg-[#0B1220] text-white overflow-hidden border-b border-white/10">
-      <img
-        src={image}
-        alt={title}
-        className="absolute inset-0 w-full h-full object-cover opacity-30"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1220] via-[#0B1220]/92 to-[#0B1220]/60" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+    <section className="bg-[#F3F7FA] border-b border-[#E2E8EC]">
+      <div className="ic-container py-12 sm:py-16">
         <div className="max-w-3xl">
-          <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-[#F5B43B] bg-[#E8A020]/15 border border-[#E8A020]/40 px-3.5 py-1.5 rounded-full mb-4">
-            {eyebrow}
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          <span className="ic-eyebrow mb-4">{eyebrow}</span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0B3C5D]">
             {title}{" "}
-            {highlight && <span className="text-[#F5B43B]">{highlight}</span>}
+            {highlight && <span className="text-[#F26722]">{highlight}</span>}
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+          <p className="mt-4 text-base sm:text-lg text-[#4B5862] leading-relaxed max-w-2xl">
             {description}
           </p>
           {waMessage && (
-            <div className="mt-7">
+            <div className="mt-6">
               <a
                 href={buildWhatsAppUrl(waMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8A020] hover:bg-[#F5B43B] text-[#0B1220] font-extrabold text-sm shadow-lg"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0B3C5D] hover:bg-[#072A42] text-white font-bold text-sm transition-colors"
               >
-                <MessageCircle className="w-4 h-4" />
-                {waLabel}
+                <span>{waLabel}</span>
+                <ArrowRight className="w-4 h-4" />
               </a>
             </div>
           )}

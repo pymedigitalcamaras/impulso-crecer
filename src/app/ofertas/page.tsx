@@ -7,6 +7,13 @@ import { fetchOffers } from "@/lib/supabase";
 
 export const revalidate = 60;
 
+const SPECIALIZED_IMAGES: Record<string, string> = {
+  "creacion-de-empresas": "/images/hero-empresas-marcas.jpg",
+  "inscripcion-marcas-inapi": "/images/hero-empresas-marcas.jpg",
+  "planificacion-tributaria": "/images/hero-tributaria.jpg",
+  "inmigracion-gobierno": "/images/hero-inmigracion.jpg",
+};
+
 export default async function OfertasPage() {
   const offers = await fetchOffers();
   const contabilidad = offers.filter((o) => o.categoria === "contabilidad");
@@ -17,34 +24,31 @@ export default async function OfertasPage() {
       <PageBanner
         eyebrow="Catálogo Completo de Ofertas"
         title="Planes claros para cada etapa de tu"
-        highlight="negocio o trámite en Chile"
-        description="Desde declaraciones sin movimiento por $10.000 hasta contabilidad completa, creación de empresas, inscripción de marcas ante INAPI, planificación tributaria e inmigración."
-        image="/images/hero-contabilidad.jpg"
+        highlight="negocio o trámite en Chile."
+        description="Desde declaraciones sin movimiento por $10.000 hasta contabilidad completa, creación de empresas, inscripción de marcas INAPI, planificación tributaria e inmigración."
         waMessage="Hola Impulso Crecer, revisé su página de ofertas y quiero asesoría para elegir el mejor plan."
         waLabel="Ayúdame a elegir por WhatsApp"
       />
 
       <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="ic-container">
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#C9820B]">
-                Bloque 01 · Contabilidad Mensual
-              </span>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-[#0F1724]">
+              <span className="ic-eyebrow mb-2">Bloque 01 · Contabilidad Mensual</span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3C5D]">
                 Planes Contables Escalables ($10.000 a $100.000 / mes)
               </h2>
             </div>
             <Link
               href="/herramientas"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F6F4EF] border border-[#E3DDD1] text-xs font-extrabold text-[#0F1724] hover:border-[#E8A020]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F3F7FA] border border-[#E2E8EC] text-xs font-bold text-[#0B3C5D] hover:border-[#0B3C5D]"
             >
-              <Calculator className="w-4 h-4 text-[#C9820B]" />
+              <Calculator className="w-4 h-4 text-[#F26722]" />
               Usar Cotizador Rápido
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
             {contabilidad.map((offer) => (
               <OfferCard key={offer.slug} offer={offer} />
             ))}
@@ -52,20 +56,22 @@ export default async function OfertasPage() {
         </div>
       </section>
 
-      <section className="py-16 bg-navy-grid text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="py-16 bg-[#F3F7FA] border-t border-[#E2E8EC]">
+        <div className="ic-container">
           <div className="mb-10">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-[#F5B43B]">
-              Bloque 02 · Servicios Especializados
-            </span>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold">
+            <span className="ic-eyebrow mb-2">Bloque 02 · Servicios Especializados</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B3C5D]">
               Creación de Empresas, Marcas INAPI, Tributaria e Inmigración
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
             {especializados.map((offer) => (
-              <OfferCard key={offer.slug} offer={offer} dark />
+              <OfferCard
+                key={offer.slug}
+                offer={offer}
+                image={SPECIALIZED_IMAGES[offer.slug]}
+              />
             ))}
           </div>
         </div>

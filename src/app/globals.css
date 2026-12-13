@@ -1,41 +1,369 @@
 @import "tailwindcss";
 
 :root {
-  --navy-950: #0b1220;
-  --navy-900: #0f1724;
-  --navy-800: #182230;
-  --navy-700: #253449;
-  --gold-500: #e8a020;
-  --gold-400: #f5b43b;
-  --gold-600: #c9820b;
-  --gold-50: #fef9ee;
-  --cream: #f6f4ef;
-  --cream-2: #efece4;
-  --ink: #131c2b;
-  --muted: #5a6577;
+  /* Paleta real NAE Plataforma + claridad Emprende.cl */
+  --ic-blue: #0b3c5d;
+  --ic-blue-dark: #072a42;
+  --ic-blue-mid: #1a5a85;
+  --ic-ice: #f3f7fa;
+  --ic-ice-deep: #e8f0f6;
+  --ic-line: #e2e8ec;
+  --ic-orange: #f26722;
+  --ic-orange-dark: #d9551a;
+  --ic-green: #1e9e5a;
+  --ic-ink: #1b242c;
+  --ic-graphite: #2e3532;
+  --ic-muted: #64717a;
+  --ic-surface: #ffffff;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 76px;
   }
 
   body {
-    font-family: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: #ffffff;
-    color: var(--ink);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    color: var(--ic-ink);
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
+}
+
+.font-mono-label {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-.bg-navy-grid {
-  background-color: #0b1220;
-  background-image:
-    radial-gradient(circle at 18% 0%, rgba(232, 160, 32, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 85% 20%, rgba(37, 52, 73, 0.55) 0%, transparent 50%);
+/* Editorial Eyebrow estilo Senko / NAE (sin pastillas infladas) */
+.ic-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ic-orange-dark);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+.ic-eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.ic-eyebrow-light {
+  color: #ff945c;
+}
+
+/* Container consistente estilo NAE / Senko */
+.ic-container {
+  width: min(1240px, calc(100% - 48px));
+  margin-inline: auto;
+}
+@media (max-width: 768px) {
+  .ic-container {
+    width: min(1240px, calc(100% - 32px));
+  }
+}
+
+/* ================================================================
+   HERO SLIDER — ALTURA Y PROPORCIÓN EXACTA DE WWW.SENKO.CL
+   Desktop: min 360px / max 415px / 46vh panorámico limpio
+   Móvil: Apilado limpio Tipo C (foto 16:10 arriba + texto blanco abajo)
+   ================================================================ */
+.ic-hero {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  max-height: 415px;
+  height: 46vh;
+  background: #f3f7fa;
+  color: #0b3c5d;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ic-line);
+}
+.ic-hero.ic-hero-dark {
+  background: #072a42;
+  color: #ffffff;
+}
+
+.ic-hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+.ic-hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ic-hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+.ic-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.01);
+  transition: transform 7s ease;
+}
+.ic-hero-slide.active .ic-hero-media img {
+  transform: scale(1.04);
+}
+
+.ic-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ic-hero-overlay-light {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.84) 32%,
+    rgba(255, 255, 255, 0.36) 54%,
+    rgba(255, 255, 255, 0.02) 74%
+  );
+}
+.ic-hero-overlay-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(7, 42, 66, 0.92) 0%,
+    rgba(7, 42, 66, 0.72) 36%,
+    rgba(7, 42, 66, 0.25) 62%,
+    rgba(7, 42, 66, 0.04) 80%
+  );
+}
+
+.ic-hero-inner {
+  position: relative;
+  z-index: 3;
+  width: min(1240px, calc(100% - 48px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 20px 0 28px;
+}
+
+.ic-hero-copy {
+  max-width: 560px;
+}
+.ic-hero-eyebrow {
+  display: inline-block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.ic-hero-copy-light .ic-hero-eyebrow {
+  color: var(--ic-orange-dark);
+}
+.ic-hero-copy-dark .ic-hero-eyebrow {
+  color: #ff9c66;
+}
+
+.ic-hero-copy h1 {
+  font-size: clamp(27px, 3.1vw, 42px);
+  font-weight: 800;
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+  margin-bottom: 11px;
+}
+.ic-hero-copy-light h1 {
+  color: #0b3c5d;
+}
+.ic-hero-copy-dark h1 {
+  color: #ffffff;
+}
+
+.ic-hero-copy p {
+  font-size: 15px;
+  line-height: 1.52;
+  margin-bottom: 20px;
+  max-width: 470px;
+}
+.ic-hero-copy-light p {
+  color: #36454f;
+  font-weight: 500;
+}
+.ic-hero-copy-dark p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ic-hero-controls {
+  position: absolute;
+  right: max(24px, calc((100vw - 1240px) / 2));
+  bottom: 16px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  backdrop-filter: blur(12px);
+  padding: 5px 11px;
+  border-radius: 99px;
+}
+.ic-hero-controls-light {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(11, 60, 93, 0.14);
+  box-shadow: 0 4px 16px rgba(11, 60, 93, 0.08);
+}
+.ic-hero-controls-dark {
+  background: rgba(7, 42, 66, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ic-hero-arrow {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.ic-hero-controls-light .ic-hero-arrow {
+  border: 1px solid rgba(11, 60, 93, 0.22);
+  color: #0b3c5d;
+}
+.ic-hero-controls-light .ic-hero-arrow:hover {
+  background: #0b3c5d;
+  color: #ffffff;
+}
+.ic-hero-controls-dark .ic-hero-arrow {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+.ic-hero-controls-dark .ic-hero-arrow:hover {
+  background: #ffffff;
+  color: #0b3c5d;
+}
+
+.ic-hero-dot {
+  width: 16px;
+  height: 4px;
+  border: 0;
+  padding: 0;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.ic-hero-controls-light .ic-hero-dot {
+  background: rgba(11, 60, 93, 0.24);
+}
+.ic-hero-controls-dark .ic-hero-dot {
+  background: rgba(255, 255, 255, 0.35);
+}
+.ic-hero-dot.active {
+  background: var(--ic-orange) !important;
+  width: 26px;
+}
+
+/* Móvil exacto estilo Senko.cl (foto 16:10 limpia arriba + texto debajo) */
+@media (max-width: 768px) {
+  .ic-hero {
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    background: #ffffff;
+  }
+  .ic-hero.ic-hero-dark {
+    background: #072a42;
+  }
+  .ic-hero-slide {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ic-hero-slide.active {
+    position: relative;
+  }
+  .ic-hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    height: auto;
+    flex: 0 0 auto;
+  }
+  .ic-hero-media img {
+    transform: none !important;
+    object-position: center center !important;
+  }
+  .ic-hero-overlay {
+    display: none !important;
+  }
+  .ic-hero-inner {
+    width: 100%;
+    height: auto;
+    padding: 18px 18px 22px;
+  }
+  .ic-hero-slide-light .ic-hero-inner {
+    background: #ffffff;
+  }
+  .ic-hero-slide-dark .ic-hero-inner {
+    background: #072a42;
+  }
+  .ic-hero-copy {
+    max-width: 100%;
+  }
+  .ic-hero-copy h1 {
+    font-size: clamp(22px, 6.2vw, 28px);
+    margin-bottom: 8px;
+  }
+  .ic-hero-copy p {
+    font-size: 13.5px;
+    margin-bottom: 14px;
+    max-width: 100%;
+  }
+  .ic-hero-controls {
+    left: 50%;
+    right: auto;
+    top: calc(62.5vw - 44px);
+    bottom: auto;
+    transform: translateX(-50%);
+    background: rgba(7, 42, 66, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  }
+  .ic-hero-controls .ic-hero-arrow {
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
+  }
+  .ic-hero-controls .ic-hero-dot {
+    background: rgba(255, 255, 255, 0.45) !important;
+  }
+}
+
+/* Cinta de categorías horizontal ágil en móvil */
+.ic-ribbon-scroll {
+  scrollbar-width: none;
+}
+.ic-ribbon-scroll::-webkit-scrollbar {
+  display: none;
 }

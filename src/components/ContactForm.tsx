@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { ArrowRight, CheckCircle2, Send } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/data";
 
 const SERVICE_OPTIONS = [
@@ -28,7 +28,7 @@ export function ContactForm() {
   const [error, setError] = useState("");
 
   const waFollowUp = buildWhatsAppUrl(
-    `Hola Impulso Crecer, soy ${nombre || "un cliente interesado"}. Tel: ${telefono}. Servicio de interés: ${servicio}. ${
+    `Hola Impulso Crecer, soy ${nombre || "un cliente interesado"}. Tel: ${telefono}. Servicio: ${servicio}. ${
       mensaje ? `Detalle: ${mensaje}` : ""
     }`
   );
@@ -59,21 +59,21 @@ export function ContactForm() {
 
   if (done) {
     return (
-      <div className="bg-[#0F1724] text-white rounded-2xl p-8 border border-[#E8A020]/50 text-center space-y-4">
-        <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+      <div className="bg-[#F3F7FA] rounded-2xl p-8 border border-[#E2E8EC] text-center space-y-4">
+        <div className="w-12 h-12 rounded-full bg-[#1E9E5A]/15 text-[#1E9E5A] flex items-center justify-center mx-auto">
           <CheckCircle2 className="w-6 h-6" />
         </div>
-        <h3 className="text-xl font-extrabold">¡Gracias, {nombre}!</h3>
-        <p className="text-sm text-slate-300">{feedback}</p>
+        <h3 className="text-xl font-extrabold text-[#0B3C5D]">¡Recibimos tu solicitud, {nombre}!</h3>
+        <p className="text-sm text-[#4B5862]">{feedback}</p>
         <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href={waFollowUp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold text-sm"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#176B47] hover:bg-[#10593A] text-white font-bold text-sm"
           >
-            <MessageCircle className="w-4 h-4" />
             Abrir WhatsApp ahora
+            <ArrowRight className="w-4 h-4" />
           </a>
           <button
             type="button"
@@ -81,7 +81,7 @@ export function ContactForm() {
               setDone(false);
               setMensaje("");
             }}
-            className="px-5 py-3.5 rounded-xl border border-white/20 text-xs font-bold text-slate-300 hover:text-white"
+            className="px-5 py-3 rounded-lg border border-[#CBD5DF] text-xs font-bold text-[#0B3C5D]"
           >
             Enviar otra consulta
           </button>
@@ -93,11 +93,11 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-lg shadow-slate-900/5 space-y-4"
+      className="bg-white rounded-2xl border border-[#E2E8EC] p-6 sm:p-8 space-y-4"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold text-[#2E3532] mb-1.5">
             Nombre completo *
           </label>
           <input
@@ -106,11 +106,11 @@ export function ContactForm() {
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
             placeholder="Ej: Camila Rojas"
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-[#0F1724] focus:outline-none focus:border-[#E8A020] focus:ring-2 focus:ring-[#E8A020]/20"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5DF] text-sm text-[#1B242C] focus:outline-none focus:border-[#0B3C5D]"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold text-[#2E3532] mb-1.5">
             WhatsApp / Celular *
           </label>
           <input
@@ -119,14 +119,14 @@ export function ContactForm() {
             value={telefono}
             onChange={(e) => setTelefono(e.target.value)}
             placeholder="Ej: +56 9 1234 5678"
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-[#0F1724] focus:outline-none focus:border-[#E8A020] focus:ring-2 focus:ring-[#E8A020]/20"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5DF] text-sm text-[#1B242C] focus:outline-none focus:border-[#0B3C5D]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold text-[#2E3532] mb-1.5">
             Correo electrónico
           </label>
           <input
@@ -134,17 +134,17 @@ export function ContactForm() {
             value={correo}
             onChange={(e) => setCorreo(e.target.value)}
             placeholder="tu@correo.cl"
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-[#0F1724] focus:outline-none focus:border-[#E8A020] focus:ring-2 focus:ring-[#E8A020]/20"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5DF] text-sm text-[#1B242C] focus:outline-none focus:border-[#0B3C5D]"
           />
         </div>
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+          <label className="block text-xs font-semibold text-[#2E3532] mb-1.5">
             Servicio de interés *
           </label>
           <select
             value={servicio}
             onChange={(e) => setServicio(e.target.value)}
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-[#0F1724] bg-white focus:outline-none focus:border-[#E8A020] focus:ring-2 focus:ring-[#E8A020]/20"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5DF] text-sm text-[#1B242C] bg-white focus:outline-none focus:border-[#0B3C5D]"
           >
             {SERVICE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -156,20 +156,20 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-          Cuéntanos brevemente tu caso
+        <label className="block text-xs font-semibold text-[#2E3532] mb-1.5">
+          Cuéntanos brevemente tu necesidad
         </label>
         <textarea
           rows={3}
           value={mensaje}
           onChange={(e) => setMensaje(e.target.value)}
-          placeholder="Ej: Recién creé mi SpA y necesito contabilidad mensual / Quiero registrar mi marca / Necesito visa temporal..."
-          className="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-[#0F1724] focus:outline-none focus:border-[#E8A020] focus:ring-2 focus:ring-[#E8A020]/20"
+          placeholder="Ej: Necesito contabilidad para mi SpA / Quiero registrar mi marca / Consulta SERMIG..."
+          className="w-full px-3.5 py-2.5 rounded-lg border border-[#CBD5DF] text-sm text-[#1B242C] focus:outline-none focus:border-[#0B3C5D]"
         />
       </div>
 
       {error && (
-        <p className="text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+        <p className="text-xs font-semibold text-red-700 bg-red-50 border-l-4 border-red-600 px-3 py-2">
           {error}
         </p>
       )}
@@ -178,7 +178,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={loading}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#0F1724] hover:bg-[#1C2A42] text-white font-extrabold text-sm transition-colors disabled:opacity-60"
+          className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#0B3C5D] hover:bg-[#072A42] text-white font-bold text-sm transition-colors disabled:opacity-60"
         >
           <Send className="w-4 h-4" />
           {loading ? "Enviando..." : "Enviar solicitud"}
@@ -187,10 +187,10 @@ export function ContactForm() {
           href={waFollowUp}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#E8A020] hover:bg-[#F5B43B] text-[#0B1220] font-extrabold text-sm transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#F26722] hover:bg-[#D9551A] text-white font-bold text-sm transition-colors"
         >
-          <MessageCircle className="w-4 h-4" />
-          Ir directo a WhatsApp
+          <span>Ir directo a WhatsApp</span>
+          <ArrowRight className="w-4 h-4" />
         </a>
       </div>
     </form>

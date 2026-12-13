@@ -15,6 +15,7 @@ export function buildWhatsAppUrl(message: string): string {
 
 export interface HeroSlide {
   id: string;
+  theme?: "light" | "dark";
   eyebrow: string;
   tabLabel: string;
   title: string;
@@ -29,15 +30,16 @@ export interface HeroSlide {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: "contabilidad",
-    eyebrow: "Contabilidad Mensual para Pymes en Chile",
+    theme: "light",
+    eyebrow: "CONTABILIDAD MENSUAL · CHILE",
     tabLabel: "Contabilidad desde $10.000",
-    title: "Tu contabilidad al día sin enredos,",
-    highlight: "desde $10.000 al mes",
+    title: "Tu contabilidad al día,",
+    highlight: "desde $10.000 al mes.",
     description:
-      "Declaraciones sin movimiento por $10.000, clientes pequeños desde $20.000 y planes escalables de $50.000 y $100.000. Evita multas en el SII y contrata en minutos por WhatsApp.",
+      "Sin movimiento por $10.000, clientes pequeños desde $20.000 y planes PyME de $50.000 y $100.000. Contrata directo por WhatsApp.",
     image: "/images/hero-contabilidad.jpg",
     primaryCta: {
-      label: "Cotizar mi plan por WhatsApp",
+      label: "Cotizar mi plan",
       href: "#",
       isWhatsApp: true,
       waMessage:
@@ -48,59 +50,62 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: "empresas-marcas",
-    eyebrow: "Formalización y Propiedad Industrial",
+    theme: "light",
+    eyebrow: "EMPRESA EN UN DÍA · INAPI",
     tabLabel: "Crear Empresa y Marcas",
-    title: "Crea tu empresa en Chile y",
-    highlight: "resguarda tu marca ante INAPI",
+    title: "Crea tu empresa y",
+    highlight: "resguarda tu marca.",
     description:
-      "Constituimos tu SpA, EIRL o Ltda. lista para facturar ante el SII y registramos tu nombre y logotipo en INAPI para que nadie copie tu negocio.",
+      "Constituimos tu SpA, EIRL o Ltda. lista para facturar en el SII y registramos tu marca comercial ante INAPI por 10 años.",
     image: "/images/hero-empresas-marcas.jpg",
     primaryCta: {
-      label: "Quiero crear mi empresa o marca",
+      label: "Crear empresa o marca",
       href: "#",
       isWhatsApp: true,
       waMessage:
         "Hola Impulso Crecer, necesito asesoría para crear mi empresa y/o inscribir mi marca en INAPI.",
     },
-    secondaryCta: { label: "Ver tarifas y requisitos", href: "/empresas-y-marcas" },
+    secondaryCta: { label: "Ver requisitos y precios", href: "/empresas-y-marcas" },
     badgeText: "Empresa en un Día · SII · INAPI",
   },
   {
     id: "tributaria",
-    eyebrow: "Estrategia Fiscal y Financiera",
+    theme: "dark",
+    eyebrow: "PLANIFICACIÓN TRIBUTARIA",
     tabLabel: "Ahorra Impuestos",
-    title: "Planificación tributaria para",
-    highlight: "ahorrar impuestos legalmente",
+    title: "Ahorra impuestos",
+    highlight: "de forma 100% legal.",
     description:
-      "Revisamos tu régimen Pro-Pyme, gastos aceptados, PPM y retiros de socios para que pagues exactamente lo justo antes de cada Operación Renta.",
+      "Revisamos tu régimen Pro-Pyme, gastos aceptados, PPM y retiros antes de cada Operación Renta para que pagues solo lo justo.",
     image: "/images/hero-tributaria.jpg",
     primaryCta: {
-      label: "Pedir Diagnóstico Tributario",
+      label: "Pedir Diagnóstico ($49.000)",
       href: "#",
       isWhatsApp: true,
       waMessage:
-        "Hola Impulso Crecer, me interesa el Diagnóstico Tributario ($49.000) o Planificación Tributaria para ahorrar impuestos legalmente.",
+        "Hola Impulso Crecer, me interesa el Diagnóstico Tributario ($49.000) o Planificación Tributaria.",
     },
-    secondaryCta: { label: "Conocer planificación tributaria", href: "/contabilidad#planificacion" },
+    secondaryCta: { label: "Ver planificación tributaria", href: "/contabilidad#planificacion" },
     badgeText: "Diagnóstico SII · Pro-Pyme · Operación Renta",
   },
   {
     id: "inmigracion",
-    eyebrow: "Extranjeros y Trámites de Gobierno",
+    theme: "light",
+    eyebrow: "SERMIG · TRÁMITES DE GOBIERNO",
     tabLabel: "Inmigración y Gobierno",
-    title: "Inmigración y trámites de gobierno",
-    highlight: "con acompañamiento real",
+    title: "Inmigración y trámites",
+    highlight: "sin enredos en Chile.",
     description:
-      "Te guiamos paso a paso en visas de residencia ante SERMIG, subsanaciones, Registro Civil, RUT de inversionista y creación de empresas para extranjeros en Chile.",
+      "Asesoría real en visas de residencia, subsanaciones SERMIG, Registro Civil y creación de empresas para extranjeros.",
     image: "/images/hero-inmigracion.jpg",
     primaryCta: {
-      label: "Consultar trámite migratorio",
+      label: "Consultar trámite",
       href: "#",
       isWhatsApp: true,
       waMessage:
         "Hola Impulso Crecer, necesito asesoría para trámites de inmigración o gobierno en Chile.",
     },
-    secondaryCta: { label: "Ir a Guías y FAQ Extranjeros", href: "/inmigracion" },
+    secondaryCta: { label: "Guías para extranjeros", href: "/inmigracion" },
     badgeText: "SERMIG · Registro Civil · SII Extranjeros",
   },
 ];
